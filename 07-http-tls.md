@@ -110,8 +110,8 @@ curl -sv https://example.com -o /dev/null
 echo | openssl s_client -connect example.com:443 -servername example.com 2>/dev/null | head -20
 ```
 
-الأمر `openssl s_client` بيفتح اتصال TLS بإيدك و`-servername` بيحدد اسم SNI اللي العميل بيطلبه وهو الاسم اللي بيقرر السيرفر يبعت أنهي شهادة  
-الأمر `echo |` بتقفل الاتصال على طول بعد الاستقبال و`2>/dev/null` بتخفي الضجيج على stderr  
+الأمر `openssl s_client` بيفتح اتصال TLS بإيدك و `-servername` بيحدد اسم SNI اللي العميل بيطلبه وهو الاسم اللي بيقرر السيرفر يبعت أنهي شهادة  
+الأمر `echo |` بتقفل الاتصال على طول بعد الاستقبال و `2>/dev/null` بتخفي الضجيج على stderr  
 
 ```
 Certificate chain
@@ -123,8 +123,8 @@ Certificate chain
    i:C = US, O = SSL Corporation, CN = SSL.com TLS Transit ECC CA R2
 ```
 
-السطر `0` هو شهادة الموقع و`1` هي الوسيطة اللي وقّعتها  
-الأمر `s` يعني subject أي لمن الشهادة و`i` يعني issuer أي مين وقّعها و`v` تاريخ الصلاحية  
+السطر `0` هو شهادة الموقع و `1` هي الوسيطة اللي وقّعتها  
+الأمر `s` يعني subject أي لمن الشهادة و `i` يعني issuer أي مين وقّعها و `v` تاريخ الصلاحية  
 
 اللي بيثبته الشهادة مش واحدة دي سلسلة  
 لو ناقصة وسيطة في السيرفر بعض العملاء هتفشل رغم إن الشهادة نفسها صحيحة وده من أشهر أخطاء النشر  
